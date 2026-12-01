@@ -45,6 +45,8 @@ local function on_attach(ev)
   map("go", vim.lsp.buf.type_definition, "Goto type definition")
   map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
   map("<leader>cr", vim.lsp.buf.rename, "Rename")
+  -- e.g. to reload clangd after regenerating compile_commands.json
+  map("<leader>cl", "<cmd>lsp restart<cr>", "Restart LSP")
 
   -- Format on save
   if client.name == "svelte" then
