@@ -65,6 +65,21 @@ local function on_attach(ev)
   end
 end
 
+--- Open the symbols panel (leaving the cursor where it is), jump to it if
+--- it's open, or close it if the cursor is already in it. Jumping straight
+--- there keeps it on the current file, rather than moving through other
+--- windows on the way.
+local function symbols_panel()
+  local trouble = require("trouble")
+  if (vim.w.trouble or {}).mode == "symbols" then
+    trouble.close("symbols")
+  elseif trouble.is_open("symbols") then
+    trouble.open({ mode = "symbols", focus = true })
+  else
+    trouble.open("symbols")
+  end
+end
+
 ---@type LazySpec
 return {
   {
@@ -129,7 +144,7 @@ return {
     "folke/trouble.nvim",
     cmd = "Trouble",
     keys = {
-      { "<leader>os", "<cmd>Trouble symbols toggle<cr>", desc = "Symbols Panel" },
+      { "<leader>os", symbols_panel, desc = "Symbols Panel" },
       { "<leader>cd", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics Panel" },
       { "<leader>cD", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics Panel" },
       { "<leader>cR", "<cmd>Trouble lsp_references toggle<cr>", desc = "References Panel" },
