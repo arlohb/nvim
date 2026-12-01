@@ -22,6 +22,34 @@ map("n", "<leader>wh", "<cmd>vsplit<cr>", { desc = "Split Horizontal" })
 map("n", "<leader>wv", "<cmd>split<cr>", { desc = "Split Vertical" })
 map("n", "<leader>wd", '<cmd>w|%bdelete|edit #|normal`"<cr>', { desc = "Kill all other buffers" })
 
+-- Tab width for this buffer, for files that mix tabs and spaces. vim-sleuth
+-- (or .editorconfig) sets it on open; this overrides it. A count sets it
+-- directly (`8<leader><Tab>`), otherwise it asks.
+map("n", "<leader><Tab>", function()
+  local function set(width)
+    local bo = vim.bo
+    -- The indent size follows the tab width, unless the file indents by a
+    -- different amount (e.g. tabs of 8 with indents of 4)
+    if bo.shiftwidth == bo.tabstop or bo.shiftwidth == 0 then
+      bo.shiftwidth = 0 -- use tabstop
+    end
+    bo.tabstop = width
+    bo.softtabstop = -1 -- backspace removes one indent
+    vim.notify(("Tab width %d, indent %d"):format(width, vim.fn.shiftwidth()))
+  end
+  if vim.v.count > 0 then
+    return set(vim.v.count)
+  end
+  vim.ui.select({ 2, 4, 8 }, {
+    prompt = "Tab width (now " .. vim.bo.tabstop .. ")",
+    format_item = tostring,
+  }, function(width)
+    if width then
+      set(width)
+    end
+  end)
+end, { desc = "Tab width" })
+
 -- Plugin manager
 map("n", "<leader>oL", "<cmd>Lazy<cr>", { desc = "Plugins (lazy.nvim)" })
 
