@@ -117,6 +117,19 @@ return {
     },
   },
 
+  -- Panels listing symbols, diagnostics and references
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    keys = {
+      { "<leader>os", "<cmd>Trouble symbols toggle<cr>", desc = "Symbols" },
+      { "<leader>od", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics" },
+      { "<leader>oD", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics" },
+      { "<leader>or", "<cmd>Trouble lsp_references toggle<cr>", desc = "References" },
+    },
+    opts = {},
+  },
+
   -- Completion and types for the Neovim API when editing this config.
   -- Plugins' types load when a file `require`s them; these are also used
   -- without a require, so load them when the words appear.
