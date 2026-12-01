@@ -44,7 +44,7 @@ local function on_attach(ev)
   map("gD", vim.lsp.buf.declaration, "Goto declaration")
   map("go", vim.lsp.buf.type_definition, "Goto type definition")
   map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
-  map("<leader>cr", vim.lsp.buf.rename, "Rename")
+  map("<leader>cn", vim.lsp.buf.rename, "Rename")
   -- e.g. to reload clangd after regenerating compile_commands.json
   map("<leader>cl", "<cmd>lsp restart<cr>", "Restart LSP")
 
@@ -129,10 +129,10 @@ return {
     "folke/trouble.nvim",
     cmd = "Trouble",
     keys = {
-      { "<leader>os", "<cmd>Trouble symbols toggle<cr>", desc = "Symbols" },
-      { "<leader>od", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics" },
-      { "<leader>oD", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics" },
-      { "<leader>or", "<cmd>Trouble lsp_references toggle<cr>", desc = "References" },
+      { "<leader>os", "<cmd>Trouble symbols toggle<cr>", desc = "Symbols Panel" },
+      { "<leader>cd", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics Panel" },
+      { "<leader>cD", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics Panel" },
+      { "<leader>cR", "<cmd>Trouble lsp_references toggle<cr>", desc = "References Panel" },
     },
     opts = {},
   },

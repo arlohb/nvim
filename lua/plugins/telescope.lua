@@ -28,12 +28,12 @@ local keys = {
   { "<leader>sc", "<cmd>Telescope colorscheme<cr>", desc = "Colourscheme" },
   { "<leader>sr", "<cmd>Telescope registers<cr>", desc = "Registers" },
   { "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "Keymaps" },
+  { "<leader>sd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
 
-  { "<leader>cR", "<cmd>Telescope lsp_references<cr>", desc = "References" },
+  { "<leader>cr", "<cmd>Telescope lsp_references<cr>", desc = "References" },
   { "<leader>ci", "<cmd>Telescope lsp_implementations<cr>", desc = "Implementations" },
   { "<leader>cs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Symbols" },
   { "<leader>cS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", desc = "Project Symbols" },
-  { "<leader>cd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
 
   { "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Status" },
   { "<leader>gS", "<cmd>Telescope git_stash<cr>", desc = "Stashes" },
