@@ -48,6 +48,11 @@ local function on_attach(ev)
   -- e.g. to reload clangd after regenerating compile_commands.json
   map("<leader>cl", "<cmd>lsp restart<cr>", "Restart LSP")
 
+  -- The command comes from nvim-lspconfig's lsp/clangd.lua
+  if client.name == "clangd" then
+    map("<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", "Switch Source/Header")
+  end
+
   -- Format on save
   if client.name == "svelte" then
     vim.api.nvim_create_autocmd("BufWritePre", {
