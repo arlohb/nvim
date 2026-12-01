@@ -145,8 +145,8 @@ return {
     cmd = "Trouble",
     keys = {
       { "<leader>os", symbols_panel, desc = "Symbols Panel" },
-      { "<leader>cd", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics Panel" },
-      { "<leader>cD", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics Panel" },
+      { "<leader>cd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics Panel" },
+      { "<leader>cD", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics Panel" },
       { "<leader>cR", "<cmd>Trouble lsp_references toggle<cr>", desc = "References Panel" },
     },
     opts = {},
