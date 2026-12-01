@@ -13,6 +13,10 @@ map("x", ";", "gc", { remap = true, desc = "Toggle comment" })
 map("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 map("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
+-- Delete the previous word, as in most editors. For terminals that send
+-- Ctrl+Backspace as its own key (e.g. Windows Terminal).
+map({ "i", "c" }, "<C-BS>", "<C-w>", { desc = "Delete word" })
+
 -- Windows
 map("n", "<C-h>", "<C-w>h", { desc = "Go Left" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go Right" })
