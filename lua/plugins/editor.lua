@@ -159,10 +159,11 @@ return {
         win = {
           border = "rounded",
           keys = {
-            -- Hide the terminal straight away, rather than leaving
-            -- terminal mode on a double <Esc>
+            -- Single <Esc> passes through to the program in the terminal.
+            -- Double <Esc> hides the window, rather than snacks' default of
+            -- leaving terminal mode for normal mode.
             term_normal = false,
-            hide = { "<Esc>", "hide", mode = "t", desc = "Quit Terminal" },
+            hide = { "<Esc><Esc>", "hide", mode = "t", desc = "Quit Terminal" },
           },
         },
       },
