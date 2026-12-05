@@ -162,11 +162,27 @@ return {
         win = {
           border = "rounded",
           keys = {
-            -- Single <Esc> passes through to the program in the terminal.
-            -- Double <Esc> hides the window, rather than snacks' default of
-            -- leaving terminal mode for normal mode.
+            -- Single <Esc> hides the window; a second <Esc> within 200ms
+            -- sends an <Esc> through to the program instead. snacks forces
+            -- nowait on its window maps, so 'timeoutlen' can't tell the two
+            -- apart. A per-mapping timer does, like snacks' own term_normal.
             term_normal = false,
-            hide = { "<Esc><Esc>", "hide", mode = "t", desc = "Quit Terminal" },
+            hide = {
+              "<Esc>",
+              function(self)
+                self.esc_timer = self.esc_timer or (vim.uv or vim.loop).new_timer()
+                if self.esc_timer:is_active() then
+                  self.esc_timer:stop()
+                  return "<Esc>"
+                end
+                self.esc_timer:start(200, 0, vim.schedule_wrap(function()
+                  self:hide()
+                end))
+              end,
+              mode = "t",
+              expr = true,
+              desc = "Quit Terminal (double <Esc> to send <Esc>)",
+            },
           },
         },
       },
