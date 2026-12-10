@@ -4,6 +4,13 @@
 
 local map = vim.keymap.set
 
+-- vscode-neovim maps gq to VS Code's formatter. Keep it as Neovim's text
+-- wrapping, as outside VS Code; `=` still formats with VS Code.
+if require("config.platform").is_vscode then
+  pcall(vim.keymap.del, { "n", "x" }, "gq")
+  pcall(vim.keymap.del, "n", "gqq")
+end
+
 -- Comments (built in since Neovim 0.10)
 map("n", ";", "gcc", { remap = true, desc = "Toggle comment" })
 map("x", ";", "gc", { remap = true, desc = "Toggle comment" })
