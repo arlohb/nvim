@@ -28,10 +28,6 @@ return {
       },
       { "<leader>cF", toggle_format_on_save, desc = "Toggle format on save (filetype)" },
     },
-    init = function()
-      -- Use conform for gq too
-      vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-    end,
     ---@module "conform"
     ---@type conform.setupOpts
     opts = {
