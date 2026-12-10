@@ -73,6 +73,9 @@ return {
   {
     "folke/flash.nvim",
     vscode = true,
+    -- Loaded at startup rather than on the first `s`, because it also takes
+    -- over f/F/t/T (pressing f again goes to the next match)
+    event = "VeryLazy",
     opts = {},
     -- stylua: ignore
     keys = {
